@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-065635-E30F-AlonTarsiBasisOverPrimeFields",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da",
+      "source": {
+        "revision": "c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+        "path": "README.md",
+        "sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
+        "authors": [
+          "Noga Alon",
+          "Nathan Linial",
+          "Roy Meshulam"
+        ],
+        "locator": "Open Problem Garden, node 152, Conjecture",
+        "prior_credit": "Alon, Linial and Meshulam gave a completion formulation in their paper on additive bases. Matt DeVos states the column selection version in Open Problem Garden."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each prime $p$ and each integer $n\\ge 0$, let $B_1,\\ldots,B_p$ be invertible $n\\times n$ matrices over $\\mathbb F_p$. Can one select $(p-1)n$ columns of $[B_1\\ \\cdots\\ B_p]$ to form $A$ such that the square matrix obtained by stacking $p-1$ copies of $A$ vertically has nonzero permanent?",
+          "title": "Selecting an Alon–Tarsi basis over a prime field",
+          "value": "A selection with nonzero permanent would let one represent every vector as a sum of selected columns. The number of input bases would depend only on the field size."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$ 和非负整数 $n$，设 $B_1,\\ldots,B_p$ 是素域 $\\mathbb F_p$ 上的可逆 $n\\times n$ 矩阵。能否从 $[B_1\\ \\cdots\\ B_p]$ 中选出 $(p-1)n$ 列组成 $A$，使竖直叠放 $p-1$ 份 $A$ 得到的方阵的积和式非零？",
+          "title": "从素域上的可逆矩阵中选出 Alon–Tarsi 基",
+          "value": "若能选出这样的列，每个向量都可写成所选列中若干列的和。所需的输入基数目只依赖于域的大小。"
+        }
+      }
+    }
+  }
 }
