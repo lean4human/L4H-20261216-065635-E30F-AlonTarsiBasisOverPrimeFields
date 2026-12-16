@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da",
-      "source": {
-        "revision": "c1372f343ee5a94c2f6502a1c97f8393d386b43a",
-        "path": "README.md",
-        "sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
-        "authors": [
-          "Noga Alon",
-          "Nathan Linial",
-          "Roy Meshulam"
-        ],
-        "locator": "Open Problem Garden, node 152, Conjecture",
-        "prior_credit": "Alon, Linial and Meshulam gave a completion formulation in their paper on additive bases. Matt DeVos states the column selection version in Open Problem Garden."
-      },
       "reading": {
         "en": {
           "statement": "For each prime $p$ and each integer $n\\ge 0$, let $B_1,\\ldots,B_p$ be invertible $n\\times n$ matrices over $\\mathbb F_p$. Can one select $(p-1)n$ columns of $[B_1\\ \\cdots\\ B_p]$ to form $A$ such that the square matrix obtained by stacking $p-1$ copies of $A$ vertically has nonzero permanent?",
@@ -37,7 +23,45 @@
           "title": "从素域上的可逆矩阵中选出 Alon–Tarsi 基",
           "value": "若能选出这样的列，每个向量都可写成所选列中若干列的和。所需的输入基数目只依赖于域的大小。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty permanent is one. In characteristic two select one entire block since signs disappear. Repeated blocks have separate positions.",
+        "correspondence": {
+          "conclusion": "An injection picks the required number of columns with nonvanishing stacked permanent.",
+          "correspondence": "An ordered selection is an injection, and reordering columns preserves the permanent. In Conjecture 4.3 of Alon, Linial and Meshulam, expand the completed permanent along the added rows. A nonzero term leaves the required columns. Conversely choose the added rows to be coordinate vectors on the unselected positions, forcing exactly that term.",
+          "definitions": "A position pairs a block and a column. The stacked row pairs a copy and an original row. Only the original row affects the entry.",
+          "hypotheses": "Each determinant is nonzero. Primality makes the residue ring a field.",
+          "reviewer": "site-review-uq0NPPkuz4fLsfvYh9nzTCvSNELXsV66hLNAVaBA6w8",
+          "scope": "The first conjecture specifies the prime field. The subsequent strengthening separately asks about arbitrary fields and leftover columns.",
+          "source_statement": "The opening conjecture uses the definition of an Alon–Tarsi basis immediately below it."
+        },
+        "dependencies": "Mathlib supplies matrix determinants, permanents, finite products and residue rings. No assertion about permanent rank is assumed.",
+        "domains": "All primes, all finite square orders, and all ordered families of that many bases over the prime field.",
+        "evidence": {
+          "audit_sha256": "6ea854792e59d29b980ec71ea860289f2f02f1469e5d6e9f8711e9a264156d1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "366ef36fd61cc2b7d3b771fc6c5ac5d9e1ee27ee742b3917f748b96c9c7c186d"
+        },
+        "nonvacuity": "Take every input to be the identity and use all but the last block. Each coordinate then contributes a factorial of one less than the prime, which is nonzero.",
+        "preparer": "site-publication-c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+        "reviewer": "site-review-uq0NPPkuz4fLsfvYh9nzTCvSNELXsV66hLNAVaBA6w8",
+        "source_sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
+        "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Nathan Linial",
+          "Roy Meshulam"
+        ],
+        "locator": "Open Problem Garden, node 152, Conjecture",
+        "path": "README.md",
+        "prior_credit": "Alon, Linial and Meshulam gave a completion formulation in their paper on additive bases. Matt DeVos states the column selection version in Open Problem Garden.",
+        "revision": "c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+        "sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4"
+      },
+      "state": "ready",
+      "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da"
     }
   }
 }
