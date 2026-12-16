@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for a prime $ p $",
+      "id": "prime",
+      "lean_fragment": "∀ (p n : ℕ), Nat.Prime p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "matrices with entries in $ {\\mathbb Z}_p $",
+      "id": "field",
+      "lean_fragment": "∀ B : Fin p → Matrix (Fin n) (Fin n) (ZMod p),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are invertible",
+      "id": "invertible",
+      "lean_fragment": "(∀ r, (B r).det ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ n \\times (p-1)n $ submatrix $ A $",
+      "id": "columns",
+      "lean_fragment": "∃ f : (Fin (p - 1) × Fin n) → (Fin p × Fin n), Function.Injective f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is an AT-base",
+      "id": "stack",
+      "lean_fragment": "B (f j).1 i.2 (f j).2)).permanent ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+  "reading": {
+    "en": {
+      "contribution": "A selection with nonzero permanent would let one represent every vector as a sum of selected columns. The number of input bases would depend only on the field size.",
+      "credit": "Alon, Linial and Meshulam gave a completion formulation in their paper on additive bases. Matt DeVos states the column selection version in Open Problem Garden.",
+      "motivation": "Invertibility controls signed sums of products. Dropping the signs can introduce cancellation even for invertible matrices.",
+      "statement": "For each prime $p$ and each integer $n\\ge 0$, let $B_1,\\ldots,B_p$ be invertible $n\\times n$ matrices over $\\mathbb F_p$. Can one select $(p-1)n$ columns of $[B_1\\ \\cdots\\ B_p]$ to form $A$ such that the square matrix obtained by stacking $p-1$ copies of $A$ vertically has nonzero permanent?",
+      "title": "Selecting an Alon–Tarsi basis over a prime field"
+    },
+    "zh": {
+      "contribution": "若能选出这样的列，每个向量都可写成所选列中若干列的和。所需的输入基数目只依赖于域的大小。",
+      "credit": "Alon、Linial 和 Meshulam 在讨论加法基的论文中给出了补行表述。Matt DeVos 在 Open Problem Garden 中给出选列表述。",
+      "motivation": "可逆性控制带排列符号的乘积和。去掉符号后，即使矩阵可逆，各项也可能相消。",
+      "statement": "对每个素数 $p$ 和非负整数 $n$，设 $B_1,\\ldots,B_p$ 是素域 $\\mathbb F_p$ 上的可逆 $n\\times n$ 矩阵。能否从 $[B_1\\ \\cdots\\ B_p]$ 中选出 $(p-1)n$ 列组成 $A$，使竖直叠放 $p-1$ 份 $A$ 得到的方阵的积和式非零？",
+      "title": "从素域上的可逆矩阵中选出 Alon–Tarsi 基"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-065635-E30F-AlonTarsiBasisOverPrimeFields",
+  "review_scope": {
+    "boundary_cases": "The empty permanent is one. In characteristic two select one entire block since signs disappear. Repeated blocks have separate positions.",
+    "correspondence": {
+      "conclusion": "An injection picks the required number of columns with nonvanishing stacked permanent.",
+      "correspondence": "An ordered selection is an injection, and reordering columns preserves the permanent. In Conjecture 4.3 of Alon, Linial and Meshulam, expand the completed permanent along the added rows. A nonzero term leaves the required columns. Conversely choose the added rows to be coordinate vectors on the unselected positions, forcing exactly that term.",
+      "definitions": "A position pairs a block and a column. The stacked row pairs a copy and an original row. Only the original row affects the entry.",
+      "hypotheses": "Each determinant is nonzero. Primality makes the residue ring a field.",
+      "reviewer": "site-review-uq0NPPkuz4fLsfvYh9nzTCvSNELXsV66hLNAVaBA6w8",
+      "scope": "The first conjecture specifies the prime field. The subsequent strengthening separately asks about arbitrary fields and leftover columns.",
+      "source_statement": "The opening conjecture uses the definition of an Alon–Tarsi basis immediately below it."
+    },
+    "dependencies": "Mathlib supplies matrix determinants, permanents, finite products and residue rings. No assertion about permanent rank is assumed.",
+    "domains": "All primes, all finite square orders, and all ordered families of that many bases over the prime field.",
+    "nonvacuity": "Take every input to be the identity and use all but the last block. Each coordinate then contributes a factorial of one less than the prime, which is nonzero.",
+    "preparer": "site-publication-c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+    "reviewer": "site-review-uq0NPPkuz4fLsfvYh9nzTCvSNELXsV66hLNAVaBA6w8",
+    "source_sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
+    "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Nathan Linial",
+      "Roy Meshulam"
+    ],
+    "locator": "Open Problem Garden, node 152, Conjecture",
+    "path": "README.md",
+    "prior_credit": "Alon, Linial and Meshulam gave a completion formulation in their paper on additive bases. Matt DeVos states the column selection version in Open Problem Garden.",
+    "revision": "c1372f343ee5a94c2f6502a1c97f8393d386b43a",
+    "sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4"
+  },
+  "source_digest": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
+  "sources": {
+    "README.md": {
+      "sha256": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Permanent\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Algebra.CharP.Defs\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p n : ℕ), Nat.Prime p →\n    ∀ B : Fin p → Matrix (Fin n) (Fin n) (ZMod p),\n    (∀ r, (B r).det ≠ 0) →\n    ∃ f : (Fin (p - 1) × Fin n) → (Fin p × Fin n), Function.Injective f ∧\n      (Matrix.of (fun (i j : Fin (p - 1) × Fin n) =>\n        B (f j).1 i.2 (f j).2)).permanent ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "877c16b5168b175bd5a43c46b537bab6ee2004564dbdce00c66a077961ba75da"
+  },
+  "target_id": "proposition"
+}
