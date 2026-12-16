@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最小素数二给出一份叠放，所需列数恰为阶数。",
+      "clause": "prime",
+      "conclusion": "选择要求覆盖所有素数，没有限定某一个特征。",
+      "definitions": "素数通过自然数素性谓词限定，块数同样取该素数。",
+      "dependencies": "素模整数环是域，从而可应用线性代数的可逆判别。",
+      "hypotheses": "素性蕴含至少为二，故减一是正的拷贝数。",
+      "nonvacuity": "每个素数都可取一阶单位矩阵作为所有输入块。",
+      "quantifiers": "先全称选择素数和自然数阶数，随后量化矩阵族。",
+      "scope_and_credit": "原文首项只涉及素域，后面的任意域断言另列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零阶时每个块只有唯一的空矩阵，允许空选择。",
+      "clause": "field",
+      "conclusion": "所选位置读出的值仍在同一个有限素域中。",
+      "definitions": "剩余类环按所给素数建立，元素是模素数的剩余类。",
+      "dependencies": "模素数运算使积和式在相应特征下判非零。",
+      "hypotheses": "维度是统一的自然数，所有块可以横向连接。",
+      "nonvacuity": "非空阶时每列可取坐标向量，产生合规输入。",
+      "quantifiers": "对每个块号都给出完整方阵，并共用同一底域。",
+      "scope_and_credit": "与原始选列式的素域要求一致，没有扩为更强的猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空方阵行列式为一，满足全块可逆的约定。",
+      "clause": "invertible",
+      "conclusion": "非奇异性是选择之前的共同假设，不限制余列。",
+      "definitions": "方阵的行列式在域上非零恰好等价于可逆。",
+      "dependencies": "线性基可作为可逆矩阵的列，连接到后面的加法推论。",
+      "hypotheses": "所有输入的行列长度相等，行列式均可计算。",
+      "nonvacuity": "各块完全相同也可全部可逆，故不用两两不同。",
+      "quantifiers": "逐块要求行列式非零，不能仅要求拼接矩阵满秩。",
+      "scope_and_credit": "选列版和原论文的补行版使用相同的块条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶数一时从全部标量块中选出比块数少一个的位置。",
+      "clause": "columns",
+      "conclusion": "单射恰好选出所需宽度，原矩阵所有行都保留。",
+      "definitions": "输出指标是拷贝与列号的乘积，输入指标为块号与列号。",
+      "dependencies": "列的重排不改变积和式，单射顺序不必保持原次序。",
+      "hypotheses": "要求不同位置而非不同向量，保留重数且不回用同一位置。",
+      "nonvacuity": "列数少于等于可用位置总数，大小约束本身可达到。",
+      "quantifiers": "可在看到整个矩阵族后选择一次列位置的单射。",
+      "scope_and_credit": "该条件对应横拼矩阵的子矩阵，未误加余列非奇异。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "特征二时积和式等于行列式，整取一块即可。",
+      "clause": "stack",
+      "conclusion": "积和式取无符号置换乘积之和，要求在素域中非零。",
+      "definitions": "行指标投影至原行号，各拷贝的对应行完全相同。",
+      "dependencies": "按补入的行展开积和式可取出非零子式，反向用坐标行补齐。",
+      "hypotheses": "行指标和列指标大小相等，使积和式用于一个方阵。",
+      "nonvacuity": "一阶全单位时积和式是比素数小一的阶乘，模素数非零。",
+      "quantifiers": "选出的同一组列在每个竖直拷贝内都要使用。",
+      "scope_and_credit": "引用文章第210页是补行表述，当前断言采用原页的选列版本。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "366ef36fd61cc2b7d3b771fc6c5ac5d9e1ee27ee742b3917f748b96c9c7c186d",
+  "repository": "lean4human/L4H-20261216-065635-E30F-AlonTarsiBasisOverPrimeFields",
+  "reviewer_operation": "site-review-uq0NPPkuz4fLsfvYh9nzTCvSNELXsV66hLNAVaBA6w8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原页首条猜想的五项分别对应素数、底域、每个输入块可逆、保留不同列位置和叠放后积和式非零。核对行列指标与两种等价表述后，题面覆盖每个素数及全部矩阵阶数。",
+  "source_digest": "8491a253d6e5c7d120eda81f44a82bdc55a39e350bb32503bc6d0ee912cf5ce4",
+  "target_id": "proposition"
+}
